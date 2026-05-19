@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>エアコン価格表（整理版）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif; font-size: 14px; background: #f5f5f5; color: #1a1a1a; }
+
+  header { background: #1e3a5f; color: white; padding: 20px 32px; }
+  header h1 { font-size: 20px; font-weight: bold; }
+  header p { font-size: 12px; margin-top: 4px; opacity: 0.8; }
+
+  .formula-box { background: #e8f0fe; border-left: 4px solid #1e3a5f; margin: 20px 32px; padding: 14px 20px; border-radius: 4px; }
+  .formula-box h2 { font-size: 13px; font-weight: bold; color: #1e3a5f; margin-bottom: 8px; }
+  .formula-box code { display: block; font-family: monospace; font-size: 14px; background: white; padding: 8px 12px; border-radius: 4px; margin-top: 4px; }
+  .formula-box ul { font-size: 12px; margin-top: 8px; padding-left: 16px; color: #444; }
+  .formula-box li { margin-top: 3px; }
+
+  .tabs { display: flex; gap: 4px; padding: 0 32px; margin-top: 20px; }
+  .tab-btn { padding: 8px 20px; border: none; border-radius: 6px 6px 0 0; cursor: pointer; font-size: 13px; font-weight: bold; background: #ccc; color: #555; }
+  .tab-btn.active { background: white; color: #1e3a5f; }
+
+  .tab-content { display: none; background: white; margin: 0 32px 32px; padding: 24px; border-radius: 0 6px 6px 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+  .tab-content.active { display: block; }
+
+  .section-label { display: inline-block; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 10px; margin-bottom: 12px; }
+  .label-standard { background: #d1fae5; color: #065f46; }
+  .label-catalog { background: #fef3c7; color: #92400e; }
+
+  .maker-block { margin-bottom: 28px; }
+  .maker-block h3 { font-size: 15px; font-weight: bold; color: #1e3a5f; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; margin-bottom: 12px; }
+  .series-block { margin-bottom: 16px; }
+  .series-block h4 { font-size: 12px; color: #666; margin-bottom: 6px; font-weight: normal; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f0f4ff; color: #1e3a5f; font-weight: bold; padding: 8px 12px; text-align: left; border-bottom: 2px solid #d1d5db; }
+  td { padding: 7px 12px; border-bottom: 1px solid #f0f0f0; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f9fafb; }
+
+  .price { text-align: right; font-family: monospace; }
+  .note { color: #f59e0b; font-size: 12px; }
+  .tax-note { font-size: 11px; color: #888; margin-top: 6px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  @media (max-width: 768px) {
+    .tabs, .tab-content, .formula-box { margin-left: 16px; margin-right: 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>エアコン価格表（整理版）</h1>
+  <p>2026-05-19 時点　※要確認項目は現物カタログで確認が必要</p>
+</header>
+
+<div class="formula-box">
+  <h2>出値（お客さん提示価格）の計算式</h2>
+  <code>出値 = (原価[税抜] × 1.2 + 21,800) × 1.1</code>
+  <ul>
+    <li>よく使うモデル：価格表の単価がそのまま原価（税抜）</li>
+    <li>カタログ品：定価（税抜）× 0.6 が原価の目安（かかずさんの実数値を優先）</li>
+    <li>21,800円 = 標準工事費</li>
+  </ul>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('standard')">よく使うモデル</button>
+  <button class="tab-btn" onclick="switchTab('catalog')">カタログ品</button>
+</div>
+
+<!-- よく使うモデル -->
+<div id="tab-standard" class="tab-content active">
+  <span class="section-label label-standard">よく使うモデル ｜ 単価 = 原価（税抜）</span>
+
+  <div class="grid-2">
+    <!-- 三菱 -->
+    <div class="maker-block">
+      <h3>三菱電機</h3>
+      <div class="series-block">
+        <h4>GVシリーズ 2025年モデル</h4>
+        <table>
+          <thead><tr><th>品番</th><th>畳数</th><th class="price">単価（税抜）</th></tr></thead>
+          <tbody>
+            <tr><td>MSZ-GV2225E-W</td><td>6畳</td><td class="price">¥42,000</td></tr>
+            <tr><td>MSZ-GV2525E-W</td><td>8畳</td><td class="price">¥50,500</td></tr>
+            <tr><td>MSZ-GV2825E-W</td><td>10畳</td><td class="price">¥56,000</td></tr>
+            <tr><td>MSZ-GV3625E-W</td><td>12畳</td><td class="price">¥73,500</td></tr>
+            <tr><td>MSZ-GV4025SE-W</td><td>14畳</td><td class="price">¥83,000</td></tr>
+            <tr><td>MSZ-GV5625SE-W</td><td>18畳</td><td class="price">¥94,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="series-block">
+        <h4>GVシリーズ 2026年モデル</h4>
+        <table>
+          <thead><tr><th>品番</th><th>畳数</th><th class="price">単価（税抜）</th></tr></thead>
+          <tbody>
+            <tr><td>MSZ-GV2226E-W</td><td>6畳</td><td class="price">¥44,500</td></tr>
+            <tr><td>MSZ-GV2526E-W</td><td>8畳</td><td class="price">¥53,000</td></tr>
+            <tr><td>MSZ-GV2826E-W</td><td>10畳</td><td class="price">¥58,000</td></tr>
+            <tr><td>MSZ-GV3626E-W</td><td>12畳</td><td class="price">¥75,500</td></tr>
+            <tr><td>MSZ-GV4026SE-W</td><td>14畳</td><td class="price">¥85,000</td></tr>
+            <tr><td>MSZ-GV5626SE-W</td><td>18畳</td><td class="price">¥96,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ダイキン -->
+    <div class="maker-block">
+      <h3>ダイキン</h3>
+      <div class="series-block">
+        <h4>ETESシリーズ 2025年モデル</h4>
+        <table>
+          <thead><tr><th>品番</th><th>畳数</th><th class="price">単価（税抜）</th></tr></thead>
+          <tbody>
+            <tr><td>S225ATES-WE</td><td>6畳</td><td class="price">¥47,500</td></tr>
+            <tr><td>S255ATES-WE</td><td>8畳</td><td class="price">¥56,000</td></tr>
+            <tr><td>S285ATES-WE</td><td>10畳</td><td class="price">¥61,500</td></tr>
+            <tr><td>S365ATES-WE</td><td>12畳</td><td class="price">¥81,000</td></tr>
+            <tr><td>S405ATEP-WE</td><td>14畳</td><td class="price">¥87,500</td></tr>
+            <tr><td>S565ATEP-WE</td><td>18畳</td><td class="price">¥105,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="series-block">
+        <h4>ETESシリーズ 2026年モデル</h4>
+        <table>
+          <thead><tr><th>品番</th><th>畳数</th><th class="price">単価（税抜）</th></tr></thead>
+          <tbody>
+            <tr><td>S226ATES-WE</td><td>6畳</td><td class="price">¥49,500</td></tr>
+            <tr><td>S256ATES-WE</td><td>8畳</td><td class="price">¥58,000</td></tr>
+            <tr><td>S286ATES-WE</td><td>10畳</td><td class="price">¥63,500</td></tr>
+            <tr><td>S366ATES-WE</td><td>12畳</td><td class="price">¥83,000</td></tr>
+            <tr><td>S406ATEP-WE</td><td>14畳</td><td class="price">¥89,500</td></tr>
+            <tr><td>S566ATEP-WE</td><td>18畳</td><td class="price">¥106,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- カタログ品 -->
+<div id="tab-catalog" class="tab-content">
+  <span class="section-label label-catalog">カタログ品 ｜ 定価（税込）記載　原価 = 定価（税抜）× 0.6</span>
+
+  <!-- パナソニック -->
+  <div class="maker-block">
+    <h3>パナソニック</h3>
+    <div class="series-block">
+      <h4>XZシリーズ（2025年モデル・沖縄特別仕様）</h4>
+      <table>
+        <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ達成率</th><th>APF</th></tr></thead>
+        <tbody>
+          <tr><td>CS-X226DZ-W</td><td>6畳</td><td class="price">¥594,000</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X256DZ-W</td><td>8畳</td><td class="price">¥676,000</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X286DZ-W</td><td>10畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X406D2Z-W</td><td>14畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X566D2Z-W</td><td>18畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X636D2Z-W</td><td>20畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X716D2Z-W</td><td>23畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X806D2Z-W</td><td>26畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+          <tr><td>CS-X906D2Z-W</td><td>29畳</td><td class="price note">要確認</td><td class="note">要確認</td><td>-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- シャープ -->
+  <div class="maker-block">
+    <h3>シャープ</h3>
+    <div class="series-block">
+      <h4>HVシリーズ（2025年モデル・プラズマクラスター25000）</h4>
+      <table>
+        <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ達成率</th><th>APF</th></tr></thead>
+        <tbody>
+          <tr><td>AC-22THV</td><td>6畳</td><td class="price">¥374,000</td><td>100%</td><td>6.6</td></tr>
+          <tr><td>AC-25THV</td><td>8畳</td><td class="price">¥407,000</td><td>93%</td><td>6.2</td></tr>
+          <tr><td>AC-28THV</td><td>10畳</td><td class="price">¥440,000</td><td>93%</td><td>6.2</td></tr>
+          <tr><td>AC-40THV2</td><td>14畳</td><td class="price">¥528,000</td><td>87%</td><td>5.8</td></tr>
+          <tr><td>AC-56THV2</td><td>18畳</td><td class="price note">要確認</td><td>84%</td><td>5.3</td></tr>
+          <tr><td>AC-63THV2</td><td>20畳</td><td class="price note">要確認</td><td>81%</td><td>5.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="series-block">
+      <h4>FHシリーズ（2025年モデル・フィルター自動お掃除）</h4>
+      <table>
+        <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ達成率</th><th>APF</th></tr></thead>
+        <tbody>
+          <tr><td>AC-22TFH</td><td>6畳</td><td class="price">¥302,500</td><td>87%</td><td>5.8</td></tr>
+          <tr><td>AC-25TFH</td><td>8畳</td><td class="price">¥350,000</td><td>87%</td><td>5.8</td></tr>
+          <tr><td>AC-40TFH</td><td>14畳</td><td class="price">¥506,000</td><td>74%</td><td>4.9</td></tr>
+          <tr><td>AC-56TFH2</td><td>18畳</td><td class="price note">要確認</td><td>79%</td><td>5.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 三菱電機 カタログ -->
+  <div class="maker-block">
+    <h3>三菱電機</h3>
+    <div class="grid-2">
+      <div>
+        <div class="series-block">
+          <h4>FZシリーズ（2026年モデル・省エネNo.1）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>MSZ-FZV4026SE</td><td>14畳</td><td class="price">¥595,000</td><td>112%</td></tr>
+              <tr><td>MSZ-FZV5626SE</td><td>18畳</td><td class="price">¥665,000</td><td>104%</td></tr>
+              <tr><td>MSZ-FZV6326SE</td><td>20畳</td><td class="price">¥705,000</td><td>106%</td></tr>
+              <tr><td>MSZ-FZV7126SE</td><td>23畳</td><td class="price">¥745,000</td><td>103%</td></tr>
+              <tr><td>MSZ-FZV8026SE</td><td>26畳</td><td class="price">¥785,000</td><td>101%</td></tr>
+              <tr><td>MSZ-FZV9026SE</td><td>29畳</td><td class="price">¥825,000</td><td>101%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="series-block">
+          <h4>Zシリーズ（2026年モデル・プレミアム）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>MSZ-ZXV2226E</td><td>6畳</td><td class="price">¥470,000</td><td>104%</td></tr>
+              <tr><td>MSZ-ZXV2526E</td><td>8畳</td><td class="price">¥470,000</td><td>103%</td></tr>
+              <tr><td>MSZ-ZXV2826E</td><td>10畳</td><td class="price">¥500,000</td><td>104%</td></tr>
+              <tr><td>MSZ-ZXV3626E</td><td>12畳</td><td class="price">¥560,000</td><td>100%</td></tr>
+              <tr><td>MSZ-ZXV4026SE</td><td>14畳</td><td class="price">¥580,000</td><td>100%</td></tr>
+              <tr><td>MSZ-ZXV5626SE</td><td>18畳</td><td class="price">¥650,000</td><td>100%</td></tr>
+              <tr><td>MSZ-ZXV6326SE</td><td>20畳</td><td class="price">¥690,000</td><td>100%</td></tr>
+              <tr><td>MSZ-ZXV7126SE</td><td>23畳</td><td class="price">¥730,000</td><td>100%</td></tr>
+              <tr><td>MSZ-ZXV8026SE</td><td>26畳</td><td class="price">¥770,000</td><td>100%</td></tr>
+              <tr><td>MSZ-ZXV9026SE</td><td>29畳</td><td class="price">¥810,000</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="series-block">
+          <h4>JXVシリーズ（2026年モデル・ハイスペック）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>MSZ-JXV2226E</td><td>6畳</td><td class="price">¥390,000</td><td>101%</td></tr>
+              <tr><td>MSZ-JXV2526E</td><td>8畳</td><td class="price">¥420,000</td><td>101%</td></tr>
+              <tr><td>MSZ-JXV2826E</td><td>10畳</td><td class="price">¥450,000</td><td>101%</td></tr>
+              <tr><td>MSZ-JXV3626E</td><td>12畳</td><td class="price">¥510,000</td><td>100%</td></tr>
+              <tr><td>MSZ-JXV4026SE</td><td>14畳</td><td class="price">¥540,000</td><td>100%</td></tr>
+              <tr><td>MSZ-JXV5626SE</td><td>18畳</td><td class="price">¥610,000</td><td>100%</td></tr>
+              <tr><td>MSZ-JXV6326SE</td><td>20畳</td><td class="price">¥650,000</td><td>100%</td></tr>
+              <tr><td>MSZ-JXV7126SE</td><td>23畳</td><td class="price">¥690,000</td><td>100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="series-block">
+          <h4>FLシリーズ（2021年モデル・デザインプレミアム）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>MSZ-FLV2821E</td><td>10畳</td><td class="price">¥420,000</td><td>104%</td></tr>
+              <tr><td>MSZ-FLV3621SE</td><td>12畳</td><td class="price">¥465,000</td><td>103%</td></tr>
+              <tr><td>MSZ-FLV4021SE</td><td>14畳</td><td class="price">¥485,000</td><td>101%</td></tr>
+              <tr><td>MSZ-FLV5621SE</td><td>18畳</td><td class="price">¥555,000</td><td>95%</td></tr>
+              <tr><td>MSZ-FLV6321SE</td><td>20畳</td><td class="price">¥595,000</td><td>95%</td></tr>
+              <tr><td>MSZ-FLV7121SE</td><td>23畳</td><td class="price">¥635,000</td><td>93%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ダイキン カタログ -->
+  <div class="maker-block">
+    <h3>ダイキン</h3>
+    <div class="grid-2">
+      <div>
+        <div class="series-block">
+          <h4>RXシリーズ（2026年モデル・うるるとさらら）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>S226ATRS-WE</td><td>6畳</td><td class="price">¥533,500</td><td class="note">要確認</td></tr>
+              <tr><td>S256ATRS-WE</td><td>8畳</td><td class="price">¥577,500</td><td class="note">要確認</td></tr>
+              <tr><td>S286ATRS-WE</td><td>10畳</td><td class="price">¥621,500</td><td>103%</td></tr>
+              <tr><td>S366ATRS-WE</td><td>12畳</td><td class="price">¥663,500</td><td>103%</td></tr>
+              <tr><td>S406ATRS-WE</td><td>14畳</td><td class="price">¥676,500</td><td>103%</td></tr>
+              <tr><td>S566ATRS-WE</td><td>18畳</td><td class="price">¥731,500</td><td>104%</td></tr>
+              <tr><td>S636ATRS-WE</td><td>20畳</td><td class="price">¥819,500</td><td>104%</td></tr>
+              <tr><td>S716ATRS-WE</td><td>23畳</td><td class="price">¥896,500</td><td>110%</td></tr>
+              <tr><td>S806ATRS-WE</td><td>26畳</td><td class="price">¥973,500</td><td>100%</td></tr>
+              <tr><td>S906ATRS-WE</td><td>29畳</td><td class="price">¥1,050,500</td><td>94%</td></tr>
+            </tbody>
+          </table>
+          <p class="tax-note">※ -WE（標準）と -CE（寒冷地対応）あり。価格は同一。</p>
+        </div>
+      </div>
+      <div>
+        <div class="series-block">
+          <h4>AXシリーズ（2026年モデル・さらら除湿）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>S226ATAS-WE</td><td>6畳</td><td class="price">¥489,500</td><td>103%</td></tr>
+              <tr><td>S256ATAS-WE</td><td>8畳</td><td class="price">¥522,500</td><td>103%</td></tr>
+              <tr><td>S286ATAS-WE</td><td>10畳</td><td class="price">¥555,500</td><td>101%</td></tr>
+              <tr><td>S366ATAS-WE</td><td>12畳</td><td class="price">¥599,500</td><td>101%</td></tr>
+              <tr><td>S406ATAS-WE</td><td>14畳</td><td class="price">¥632,500</td><td>103%</td></tr>
+              <tr><td>S566ATAS-WE</td><td>18畳</td><td class="price">¥698,500</td><td>104%</td></tr>
+              <tr><td>S636ATAS-WE</td><td>20畳</td><td class="price">¥797,500</td><td>104%</td></tr>
+              <tr><td>S716ATAS-WE</td><td>23畳</td><td class="price">¥874,500</td><td>101%</td></tr>
+              <tr><td>S806ATAS-WE</td><td>26畳</td><td class="price">¥951,500</td><td>100%</td></tr>
+              <tr><td>S906ATAS-WE</td><td>29畳</td><td class="price">¥1,028,500</td><td>94%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="series-block">
+          <h4>GXシリーズ（2026年モデル・快適気流・さらら除湿）</h4>
+          <table>
+            <thead><tr><th>品番</th><th>畳数</th><th class="price">定価（税込）</th><th>省エネ</th></tr></thead>
+            <tbody>
+              <tr><td>S224ATGS-WE</td><td>6畳</td><td class="price">¥401,500</td><td>100%</td></tr>
+              <tr><td>S254ATGS-WE</td><td>8畳</td><td class="price">¥434,500</td><td>95%</td></tr>
+              <tr><td>S284ATGS-WE</td><td>10畳</td><td class="price">¥467,500</td><td>100%</td></tr>
+              <tr><td>S364ATGS-WE</td><td>12畳</td><td class="price">¥511,500</td><td>95%</td></tr>
+              <tr><td>S404ATGP-WE</td><td>14畳</td><td class="price">¥544,500</td><td>100%</td></tr>
+              <tr><td>S564ATGP-WE</td><td>18畳</td><td class="price">¥731,500</td><td>83%</td></tr>
+              <tr><td>S634ATGP-WE</td><td>20畳</td><td class="price">¥643,500</td><td>83%</td></tr>
+              <tr><td>S714ATGP-WE</td><td>23畳</td><td class="price">¥808,500</td><td>77%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
